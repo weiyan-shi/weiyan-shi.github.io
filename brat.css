@@ -157,6 +157,10 @@ html:has(body.brat) {
 .brat .social-note::before { top: -11px; }
 .brat .social-note::after { bottom: -11px; transform: rotate(180deg); }
 .brat .social-note-intro { color: inherit; }
+.brat .social-note .job-search-note {
+  color: #1764b0;
+  font-weight: 600;
+}
 .brat .social-alias { white-space: nowrap; }
 .brat .social-handle-zh { font-family: 'Nickname Handwriting', 'Kaiti SC', KaiTi, cursive; font-size: 25px; font-weight: 400; line-height: 1; vertical-align: -2px; }
 .brat .social-handle { color: inherit; font-family: 'Mansalva', Arial, sans-serif; font-size: 25px; font-weight: 400; letter-spacing: 0.01em; line-height: 1; }
@@ -252,3 +256,16 @@ html:has(body.brat) {
 }
 
 .brat .external-arrow { display: inline-block; width: 0.9em; height: 0.9em; vertical-align: -0.08em; }
+
+/* Language navigation and Chinese reading rhythm. */
+.brat .awards-zh .award-details { display: block; margin-top: 3px; color: #526b82; font-size: .92em; line-height: 1.6; }
+.brat .awards-zh > li { margin-bottom: 14px; }
+.brat .language-switch { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.brat .language-switch a[aria-current="page"] { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+html[lang="zh-Hans"] .brat { font-family: Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+html[lang="zh-Hans"] .brat .about-para { line-height: 1.9; }
+html[lang="zh-Hans"] .brat .brat-tagline { letter-spacing: .08em; }
+@media (max-width: 600px) {
+  .brat .brat-meta { flex-wrap: wrap; gap: 10px; }
+  .brat .brat-meta nav { flex-wrap: wrap; }
+}

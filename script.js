@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", initNewsToggle);
 document.addEventListener("DOMContentLoaded", initScholarCitations);
+const isChinese = document.documentElement.lang === 'zh-Hans';
 
 async function initScholarCitations() {
     const link = document.querySelector('.scholar-profile');
@@ -27,9 +28,9 @@ async function initScholarCitations() {
         if (!match) return;
         const count = Number(match[1].replaceAll(',', ''));
         if (!Number.isSafeInteger(count) || count < 0) return;
-        label.textContent = `${count.toLocaleString('en-US')} Citations`;
+        label.textContent = `${count.toLocaleString('en-US')} ${isChinese ? '次引用' : 'Citations'}`;
         link.setAttribute('aria-label', `Google Scholar · ${label.textContent}`);
-        link.title = `Google Scholar · ${label.textContent} (daily cached count)`;
+        link.title = `Google Scholar · ${label.textContent} (${isChinese ? '每日缓存数据' : 'daily cached count'})`;
     } catch {
         // Keep the dated, verified count if Scholar or Shields is unavailable.
     } finally {
@@ -49,14 +50,14 @@ function initNewsToggle() {
     newsToggle.addEventListener('click', () => {
         const isExpanded = newsList.classList.toggle('is-expanded');
         newsToggle.setAttribute('aria-expanded', String(isExpanded));
-        newsToggle.textContent = isExpanded ? 'Show less' : 'Show more';
+        newsToggle.textContent = isChinese ? (isExpanded ? '收起' : '展开更多') : (isExpanded ? 'Show less' : 'Show more');
     });
 }
 
 function copyEmail(element) {
     const email = element ? element.dataset.email || element.textContent.trim() : "weiyanshi6@gmail.com";
     navigator.clipboard.writeText(email).then(() => {
-        alert("Email copied to clipboard!");
+        alert(isChinese ? '邮箱地址已复制！' : 'Email copied to clipboard!');
     }).catch(err => {
         console.error("Error copying email: ", err);
     });
