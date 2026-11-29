@@ -40,8 +40,9 @@ def build():
 
     chinese = re.sub(r'<!-- component: ([a-z]+) -->', chinese_component, template)
     chinese = chinese.replace('<html lang="en">', '<html lang="zh-Hans">')
-    chinese = chinese.replace('weiyan shi | human–ai interaction researcher', 'weiyan shi | 人机交互研究者')
-    chinese = chinese.replace('weiyan shi is a human–ai interaction researcher focused on building tools that support professional practices.', 'Weiyan Shi 是一名人机交互研究者，探索 AI 如何学习并规模化运用人类的专业知识。')
+    chinese = chinese.replace('<span class="site-name">Weiyan Shi</span>', '<span class="site-name">石唯妍</span>')
+    chinese = chinese.replace('Weiyan Shi | Human–AI Interaction Researcher', 'Weiyan Shi | 人机交互研究者')
+    chinese = chinese.replace('Weiyan Shi is a human–AI interaction researcher exploring how AI can learn from and scale up human expertise.', 'Weiyan Shi 是一名人机交互研究者，探索 AI 如何学习并规模化运用人类的专业知识。')
     chinese = chinese.replace('rel="canonical" href="https://weiyan-shi.github.io/"', 'rel="canonical" href="https://weiyan-shi.github.io/zh.html"')
     chinese = chinese.replace('property="og:url" content="https://weiyan-shi.github.io/"', 'property="og:url" content="https://weiyan-shi.github.io/zh.html"')
     chinese = chinese.replace('content="en_US"', 'content="zh_CN"')

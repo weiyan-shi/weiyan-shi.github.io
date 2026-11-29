@@ -101,8 +101,7 @@
 body {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  /* Keep the homepage's lowercase treatment consistent across loaded sections. */
-  text-transform: lowercase;
+  text-transform: none;
   font-family: 'Lato', sans-serif;
   font-size: 14px;
   color: #202124;
