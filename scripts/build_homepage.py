@@ -7,14 +7,40 @@ import json
 from html import escape, unescape
 
 ROOT = Path(__file__).resolve().parents[1]
+I18N_BLOCK = re.compile(r'<!-- i18n: ([\w.-]+) -->(.*?)<!-- /i18n: \1 -->', re.S)
 
 
 def build():
     template = (ROOT / "_templates/homepage.html").read_text()
     today = date.today()
+    locale = json.loads((ROOT / 'locales/zh.json').read_text())
+
+    def translate_text(match):
+        original = match[1]
+        key = ' '.join(unescape(original).split())
+        translated = locale['text'].get(key)
+        if translated is None and ' - Present' in key:
+            translated = key.replace(' - Present', ' — 至今')
+        if translated is None:
+            return match[0]
+        leading = re.match(r'\s*', original)[0]
+        trailing = re.search(r'\s*$', original)[0]
+        return '>' + leading + escape(translated) + trailing + '<'
+
+    def render_component(name, chinese=False):
+        source = (ROOT / 'components' / f'{name}.html').read_text()
+        # Complete prose blocks keep translated word order and punctuation together.
+        # The surrounding component, dates, layout classes and icons are shared.
+        source = I18N_BLOCK.sub(
+            lambda block: locale['html'][block[1]] if chinese else block[2], source)
+        if '<!-- i18n:' in source or '<!-- /i18n:' in source:
+            raise ValueError(f'Unmatched translation block in {name}')
+        if chinese:
+            source = re.sub(r'>([^<>]+)<', translate_text, source)
+        return source.strip()
 
     def component(match):
-        return (ROOT / "components" / f"{match[1]}.html").read_text().strip()
+        return render_component(match[1])
 
     page = re.sub(r"<!-- component: ([a-z]+) -->", component, template)
     page = page.replace('<span id="last-updated"></span>',
@@ -22,21 +48,8 @@ def build():
     languages = '<span class="language-switch" aria-label="Language"><a href="index.html" lang="en" aria-current="page">EN</a><span aria-hidden="true">/</span><a href="zh.html" lang="zh-Hans">中文</a></span>'
     page = page.replace('</nav>', languages + '</nav>')
     (ROOT / "index.html").write_text(page)
-    translations = json.loads((ROOT / 'components/zh/translations.json').read_text())
-
-    def translate_text(match):
-        original = match[1]
-        key = ' '.join(unescape(original).split())
-        translated = translations.get(key)
-        if translated is None and ' - Present' in key:
-            translated = key.replace(' - Present', ' — 至今')
-        return '>' + (escape(translated) if translated is not None else original) + '<'
-
     def chinese_component(match):
-        path = ROOT / 'components/zh' / f'{match[1]}.html'
-        if not path.exists():
-            path = ROOT / 'components' / f'{match[1]}.html'
-        return re.sub(r'>([^<>]+)<', translate_text, path.read_text()).strip()
+        return render_component(match[1], chinese=True)
 
     chinese = re.sub(r'<!-- component: ([a-z]+) -->', chinese_component, template)
     chinese = chinese.replace('<html lang="en">', '<html lang="zh-Hans">')

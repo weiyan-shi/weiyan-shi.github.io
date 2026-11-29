@@ -254,8 +254,8 @@ html:has(body.brat) {
 .brat .external-arrow { display: inline-block; width: 0.9em; height: 0.9em; vertical-align: -0.08em; }
 
 /* Language navigation and Chinese reading rhythm. */
-.brat .awards-zh .award-details { display: block; margin-top: 3px; color: #526b82; font-size: .92em; line-height: 1.6; }
-.brat .awards-zh > li { margin-bottom: 14px; }
+.brat .awards-list .award-details { display: block; margin-top: 3px; color: #526b82; font-size: .92em; line-height: 1.6; }
+.brat .awards-list > li { margin-bottom: 14px; }
 .brat .language-switch { display: inline-flex; align-items: baseline; gap: 8px; white-space: nowrap; line-height: 1.4; }
 .brat .language-switch a[aria-current="page"] { font-weight: 700; text-decoration: underline; }
 html[lang="zh-Hans"] .brat { font-family: Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
