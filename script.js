@@ -46,6 +46,7 @@ function initNewsToggle() {
         return;
     }
 
+    newsList.classList.add('is-collapsible');
     newsToggle.classList.add('is-visible');
     newsToggle.addEventListener('click', () => {
         const isExpanded = newsList.classList.toggle('is-expanded');
