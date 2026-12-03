@@ -51,8 +51,8 @@ def build():
     def chinese_component(match):
         return render_component(match[1], chinese=True)
 
-    zh_title = '石唯妍 (Weiyan Shi) | 人机交互研究员'
-    zh_description = '石唯妍（Weiyan Shi），新加坡科技设计大学（SUTD）人机交互方向博士候选人，探索 AI 如何学习并放大人类专家的专业能力，并在协作中成为更得力的伙伴。'
+    zh_title = '石唯妍 | 人机交互研究员'
+    zh_description = '石唯妍，新加坡科技设计大学（SUTD）人机交互方向博士候选人，探索 AI 如何学习并放大人类专家的专业能力，并在协作中成为更得力的伙伴。'
     zh_json_ld = json.dumps({
         "@context": "https://schema.org",
         "@graph": [
@@ -61,8 +61,8 @@ def build():
                 "@id": "https://weiyan-shi.github.io/#website",
                 "url": "https://weiyan-shi.github.io/zh.html",
                 "inLanguage": "zh-Hans",
-                "name": "石唯妍 (Weiyan Shi)",
-                "alternateName": ["石唯妍", "Weiyan Shi"],
+                "name": "石唯妍",
+                "alternateName": ["Weiyan Shi"],
                 "publisher": {"@id": "https://weiyan-shi.github.io/#person"}
             },
             {
@@ -72,7 +72,7 @@ def build():
                 "alternateName": ["Weiyan Shi", "missckroach"],
                 "url": "https://weiyan-shi.github.io/zh.html",
                 "image": "https://weiyan-shi.github.io/images/weiyan/weiyan-profile-20261026.jpg",
-                "jobTitle": "人机交互博士候选人",
+                "jobTitle": "人机交互研究员",
                 "affiliation": {
                     "@type": "CollegeOrUniversity",
                     "name": "新加坡科技设计大学（SUTD）",
@@ -103,8 +103,8 @@ def build():
     chinese = chinese.replace('<span data-nosnippet>/ 石唯妍</span>', '<span>/ 石唯妍</span>')
     chinese = chinese.replace('<span class="site-name">Weiyan Shi</span>', '<span class="site-name">石唯妍</span>')
     chinese = chinese.replace('Weiyan Shi | Human–AI Interaction Researcher', zh_title)
-    chinese = chinese.replace('content="Weiyan Shi"', 'content="石唯妍 (Weiyan Shi)"')
-    chinese = chinese.replace('alt="Weiyan Shi"', 'alt="石唯妍 (Weiyan Shi)"')
+    chinese = chinese.replace('content="Weiyan Shi"', 'content="石唯妍"')
+    chinese = chinese.replace('alt="Weiyan Shi"', 'alt="石唯妍"')
     chinese = chinese.replace('Weiyan Shi is a human–AI interaction researcher exploring how AI can learn from and scale up human expertise.', zh_description)
     chinese = chinese.replace('rel="canonical" href="https://weiyan-shi.github.io/"', 'rel="canonical" href="https://weiyan-shi.github.io/zh.html"')
     chinese = chinese.replace('property="og:url" content="https://weiyan-shi.github.io/"', 'property="og:url" content="https://weiyan-shi.github.io/zh.html"')

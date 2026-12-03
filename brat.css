@@ -293,6 +293,14 @@ html:has(body.brat) {
   transform: translateY(-1px);
 }
 .brat .papertitle { font-size: 15.5px; line-height: 1.4; margin-bottom: 6px; }
+.brat .publication p.pub-tldr {
+  margin: 8px 0 2px;
+  padding-left: 10px;
+  border-left: 2px solid #b5cfe6;
+  color: #425d76;
+  font-size: 13.5px;
+  line-height: 1.58;
+}
 .brat .footer { color: var(--ink); border-top: 1px solid var(--line); text-align: left; padding: 20px 0 32px; }
 @media (max-width: 768px) {
   .brat { padding: 0 20px; }
@@ -305,6 +313,7 @@ html:has(body.brat) {
   .brat h2 { font-size: 19px; }
   .brat h3 { font-size: 14.5px; }
   .brat .papertitle { font-size: 15px; }
+  .brat .publication p.pub-tldr { font-size: 13px; }
   .brat .date-tag, .brat .service-role { font-size: 13px; }
   .brat .mobile-profile { display: block; width: 100%; aspect-ratio: 1; border: 0; box-sizing: border-box; }
   .brat .about-content { flex-direction: column; gap: 22px; align-items: stretch; text-align: left; }
@@ -344,6 +353,7 @@ html[lang="zh-Hans"] .brat h2 { letter-spacing: 0.02em; }
 html[lang="zh-Hans"] .brat h3 { letter-spacing: 0.01em; }
 html[lang="zh-Hans"] .brat .about-para { line-height: 1.85; }
 html[lang="zh-Hans"] .brat .section ul li { line-height: 1.75; }
+html[lang="zh-Hans"] .brat .publication p.pub-tldr { line-height: 1.7; }
 html[lang="zh-Hans"] .brat a:not(.link-list a):not(.publication a):not(#email):not(.social-icon-link):not(.brat-meta a) { text-underline-offset: 0.28em; }
 @media (max-width: 768px) {
   html[lang="zh-Hans"] .brat .brat-tagline { max-width: none; }
