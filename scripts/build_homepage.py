@@ -71,7 +71,7 @@ def build():
                 "name": "石唯妍",
                 "alternateName": ["Weiyan Shi", "missckroach"],
                 "url": "https://weiyan-shi.github.io/zh.html",
-                "image": "https://weiyan-shi.github.io/images/weiyan/weiyan-profile-20261026.jpg",
+                "image": "https://weiyan-shi.github.io/images/weiyan/weiyan-profile-20261205.jpg",
                 "jobTitle": "人机交互研究员",
                 "affiliation": {
                     "@type": "CollegeOrUniversity",
