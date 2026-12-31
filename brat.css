@@ -87,6 +87,13 @@ html:has(body.brat) {
 .brat .label-icon, .brat .news-icon, .brat .publication-group > h3 { color: var(--ink); }
 .brat a .pp-name { color: inherit; }
 .brat .professional-highlight, .brat .translator-highlight, .brat .research-question { color: var(--ink); font-weight: 700; }
+.brat .research-strike {
+  color: #7c96b0;
+  font-weight: 400;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: #8ea7c0;
+}
 .brat a:not(.link-list a):not(.publication a):not(#email):not(.social-icon-link):not(.brat-meta a) {
   color: #245785;
   text-decoration: underline;
@@ -138,8 +145,9 @@ html:has(body.brat) {
   mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
 }
 .brat a:focus-visible, .brat button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-.brat .link-list.profile-badges { margin-top: 22px; gap: 8px; flex-direction: column; align-items: flex-start; }
-.brat .profile-badges .quick-contact-label { margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: var(--ink); }
+.brat .link-list.profile-badges { margin-top: 20px; gap: 8px; flex-direction: column; align-items: flex-start; }
+.brat .link-list.hero-social { margin-top: 16px; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.brat .hero-social-hint { font-size: 12.5px; line-height: 1.4; color: #5b7894; }
 .brat .profile-badges .badge-group { display: flex; flex-wrap: wrap; gap: 8px; max-width: 100%; }
 .brat .profile-badges a.profile-badge {
   display: inline-flex;
@@ -153,7 +161,7 @@ html:has(body.brat) {
   border-radius: 3px;
   background: #f4f7fa;
   color: #425466;
-  font: 11px/1 Verdana, Geneva, sans-serif;
+  font: 11px/1 Verdana, Geneva, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   text-transform: none;
   white-space: nowrap;
   text-decoration: none;
